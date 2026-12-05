@@ -133,7 +133,7 @@ export async function generateCertificateHTML(certificateId: string) {
     month: "long",
     day: "numeric",
   });
-  const verifyUrl = `https://${shop?.shopDomain ?? "app.carboniq.dev"}/apps/carboniq/api/certificate/${certificate.uniqueCode}`;
+  const verifyUrl = `https://${shop.shopDomain}/apps/carboniq/api/certificate/${certificate.uniqueCode}`;
 
   return `<!DOCTYPE html>
 <html lang="en">

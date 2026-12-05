@@ -37,3 +37,8 @@ Règle : Le flag `test` de `appSubscriptionCreate` doit dépendre du **type de b
 Contexte : Les captures d'écran ne se chargeaient pas dans le formulaire
 Erreur : Dimensions incorrectes (1615x892 au lieu de 1600x900)
 Règle : Shopify est strict sur les dimensions. Toujours vérifier et recadrer à exactement 1600x900 px avant upload.
+
+### [2026-12-05] Leçon : ne jamais citer un domaine qui n'appartient pas au projet
+Contexte : En préparant la déclaration `[network_access]` exigée par Shopify, l'inventaire des hôtes a révélé `carboniq.app` (lien « Propulsé par » du bloc thank_you, adresse security@ de /security-policy) et `app.carboniq.dev` (repli des URL de vérification des certificats). Aucun domaine n'a jamais été acheté pour Carboniq : carboniq.app appartient à un tiers.
+Erreur : Les clients des marchands étaient envoyés vers un site tiers (en panne au 2026-12-05), et un signalement de faille serait parti chez le propriétaire de carboniq.app.
+Règle : Ne jamais écrire un domaine non possédé dans le code, les e-mails ou la fiche App Store. Utiliser carboniq-sigma.vercel.app, apps.shopify.com/carboniq ou carboncommerce@outlook.com, et ne déclarer dans `[network_access]` que des hôtes réellement utilisés.

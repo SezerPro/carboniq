@@ -25,7 +25,7 @@ export async function generateCertificatePdf(
 
   const shop = certificate.offset.shop;
   const shopName = shop?.name ?? "Carboniq";
-  const verifyUrl = `https://${shop?.shopDomain ?? "app.carboniq.dev"}/apps/carboniq/api/certificate/${certificate.uniqueCode}`;
+  const verifyUrl = `https://${shop.shopDomain}/apps/carboniq/api/certificate/${certificate.uniqueCode}`;
 
   const dateStr = new Date(certificate.createdAt).toLocaleDateString("fr-FR", {
     year: "numeric",

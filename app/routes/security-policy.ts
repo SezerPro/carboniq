@@ -116,7 +116,7 @@ function renderSecurityPolicy(): string {
     <h2>6. Contact sécurité</h2>
     <p>Pour signaler un incident ou une vulnérabilité :</p>
     <ul>
-      <li>Email : <a href="mailto:security@carboniq.app">security@carboniq.app</a></li>
+      <li>Email : <a href="mailto:carboncommerce@outlook.com">carboncommerce@outlook.com</a></li>
       <li>Réponse garantie sous 24 heures ouvrées</li>
     </ul>
 

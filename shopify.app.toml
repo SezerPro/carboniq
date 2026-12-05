@@ -50,24 +50,26 @@ url = "https://carboniq-sigma.vercel.app"
 subpath = "carboniq"
 prefix = "apps"
 
+# External servers the app contacts on the online store (required by Shopify
+# from 2026-12-08). The carbon_badge and offset_checkout blocks import Google
+# Fonts: stylesheet from fonts.googleapis.com, font files from fonts.gstatic.com.
+# Calls to /apps/carboniq/... go through the app proxy, served from the shop's
+# own domain, so they need no entry. Never list carboniq.app: not our domain.
+[network_access]
+allowed_sources = [ "https://fonts.googleapis.com", "https://fonts.gstatic.com" ]
+
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 scopes = "read_products,write_products,write_metaobject_definitions,write_metaobjects"
 
-# Protected Customer Data declaration
+# Protected Customer Data: declared in the Dev Dashboard only (app > Settings >
+# Access requests). shopify.app.toml has no such section: [access] only supports
+# [access.admin], so an [access.protected_customer_data] table was removed here
+# on 2026-12-05 before it ever reached a deployed version.
 # Carboniq stores customer email and name on impact certificates ONLY when:
 #  - The customer voluntarily opts into carbon offset at checkout
 #  - The customer provides their email on the storefront offset form
 # These fields are never pulled from Shopify webhooks or GraphQL.
-# Authoritative declaration: Partner Dashboard > Customer data protection level.
-[access.protected_customer_data]
-customer_data_protection_level = "level_1"
-
-  [[access.protected_customer_data.fields]]
-  field = "email"
-
-  [[access.protected_customer_data.fields]]
-  field = "name"
 
 [auth]
 redirect_urls = [ "https://carboniq-sigma.vercel.app/auth/callback" ]
