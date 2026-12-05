@@ -31,7 +31,8 @@ au 2026-12-08, et retirer du code les domaines qui n'appartiennent pas au projet
 - La CLI Shopify n'était pas installée pour ce projet : utiliser `npx @shopify/cli@latest`.
 
 ## Risques / dépendances
-- La branche `fix/supabase-rls-public-schema` (1429df0, 2026-08-08) n'est PAS fusionnée dans `main`.
+- La branche `fix/supabase-rls-public-schema` (1429df0, 2026-08-08) n'était pas fusionnée dans `main` au
+  début de ce travail (elle l'a été ensuite, voir « Suite » plus bas).
   Ce travail part de `main` (54d207a = production Vercel) et ne touche aucun de ses fichiers, sauf
   `tasks/lessons.md` (ajout en fin de fichier, sans chevauchement avec son insertion).
 - Commit signé `Zerse <sezer.dogan.pro@gmail.com>` : la config locale du dépôt porte une autre adresse,
@@ -43,3 +44,19 @@ au 2026-12-08, et retirer du code les domaines qui n'appartiennent pas au projet
 - Nouvelle version Shopify publiée avec `[network_access]`
 - Déploiement Vercel de production READY sur le nouveau commit
 - `/security-policy` affiche `carboncommerce@outlook.com`
+
+## Suite — fusion de la branche RLS (PR #1)
+8. [x] Vérifier en base (lecture seule) que tous les effets de la migration
+       `20260808000000_enable_rls_and_lock_data_api` sont présents : RLS sur les 16 tables de `public`,
+       ni FORCE ni policy, plus aucun droit pour `anon` / `authenticated` (tables, schéma ; `public` ne
+       contient ni séquence ni fonction), privilèges par défaut de `postgres` dans `public` coupés
+9. [x] L'enregistrer dans `_prisma_migrations` comme le ferait `prisma migrate resolve --applied` :
+       checksum SHA-256 du fichier en LF (`78fb6b1a…`, format des lignes existantes), `started_at` =
+       `finished_at`, 0 étape — même forme que la ligne de mai de `20260401000000_add_free_plan_and_indexes`.
+       Fait en SQL via Supabase, sans lire le `.env`.
+10. [x] Fusionner `origin/fix/supabase-rls-public-schema` dans `main` (`--no-ff`, aucun conflit)
+11. [x] `npx prisma generate && npm run typecheck && npm run lint && npm run build` + `npm test`
+
+Après ce commit : pousser `main` (le build Vercel ne lance que `react-router build`, jamais
+`prisma migrate deploy` : aucun effet sur la base), vérifier le déploiement READY et la PR #1
+« merged », puis passer la copie du bureau sur `main` (`git switch main && git pull --ff-only`).
